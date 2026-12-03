@@ -10,20 +10,16 @@ public class Perro extends Mascotas {
                  String estado, String raza, boolean pulgas) {
         super(nombre, edad, fechaNacimiento, estado);
         this.raza = raza;
-        this.pulgas = pulgas;
-    }
-
-    @Override
-    public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append("raza='").append(raza).append('\n');
-        sb.append(", pulgas=").append(pulgas);
-        return sb.toString();
+        this.pulgas = false;
     }
 
     @Override
     public String muestra() {
-        return super.toString() + this.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append(super.muestra());
+        sb.append("Raza: ").append(this.raza).append("\n");
+        sb.append("Pulgas: ").append(this.pulgas).append("\n");
+        return  sb.toString();
     }
 
     @Override
@@ -38,15 +34,15 @@ public class Perro extends Mascotas {
 
     @Override
     public String habla() {
-        return super.toString() + this.toString();
+        return "wau wau";
     }
 
     public String raza() {
         return this.raza;
     }
 
-    public boolean pulgas() {
-        return this.pulgas;
+    public void setPulgas(boolean pulgas) {
+         this.pulgas = pulgas;
     }
 
     public Mascotas getanimales() {

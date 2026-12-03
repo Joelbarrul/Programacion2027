@@ -1,17 +1,16 @@
 import java.time.LocalDate;
 
-public abstract class Canario extends Aves {
+// 1. Quitamos "abstract" de aquí
+public class Canario extends Aves {
 
     private String color;
     private boolean canta;
-    protected Mascotas animales;
 
-    @Override
-    public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append("color=").append(color).append('\n');
-        sb.append("canta=").append(canta);
-        return sb.toString();
+    public Canario(String nombre, int edad, LocalDate fechaNacimiento, String estado, String pico,
+                   boolean vuela, String color, boolean canta) {
+        super(nombre, edad, fechaNacimiento, estado, pico, vuela);
+        this.canta = canta;
+        this.color = color;
     }
 
     public String getColor() {
@@ -22,29 +21,38 @@ public abstract class Canario extends Aves {
         return canta;
     }
 
+    @Override
     public String muestra() {
-        return super.toString() + this.toString();
+        return this.toString();
     }
 
+    @Override
+    public String cumpleaños() {
+        return "Cumpleaños de " + getNombre() + ": " + getFechaNacimiento();
+    }
+
+    @Override
+    public String morir() {
+        return getNombre() + " ha muerto";
+    }
+
+    // 2. Corregido: Canario no tiene "saluda", devolvemos su sonido propio
+    @Override
     public String habla() {
-        return super.toString() + this.toString();
+        return canta ? getNombre() + " está cantando: ¡Pío, pío!" : getNombre() + " hace pío";
     }
 
+    @Override
     public String volar() {
-        return super.toString() + this.toString();
+        return getVuela() ? getNombre() + " está volando" : getNombre() + " no puede volar";
+    }
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder();
+        sb.append(super.toString()).append("\n");
+        sb.append("color: ").append(color).append("\n");
+        sb.append("canta: ").append(canta);
+        return sb.toString();
     }
 
-    public Mascotas getanimales() {
-        return this.animales;
-    }
-
-    public Canario(String nombre, int edad, LocalDate fechaNacimiento, String estado, String pico,
-                   boolean vuela, String color, boolean canta) {
-        super(nombre, edad, fechaNacimiento, estado, pico, vuela);
-        this.canta = canta;
-        this.color = color;
-
-
-
-    }
 }

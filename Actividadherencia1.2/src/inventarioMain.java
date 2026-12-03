@@ -10,7 +10,10 @@ public class inventarioMain {
         tiendaAnimales[0] = perro;
         Mascotas Gato = new Gato("Schroddinger",2, LocalDate.now(), "sano",  "Naranja", false);
         tiendaAnimales[1] = Gato;
-        Mascotas Loro = new Loro("")
+        Mascotas Loro = new Loro("Kiki", 1, LocalDate.now(), "sano", "curvo", true, "Amazonas", "Si", true);
+        tiendaAnimales[2] = Loro;
+        Mascotas Canario = new Canario("Kiko", 3, LocalDate.now(), "sano", "curvo", false, "Rojo", true);
+        tiendaAnimales[3] = Canario;
 
         for(int i = 0; i < tiendaAnimales.length; i++) {
             if(tiendaAnimales[i] != null) {

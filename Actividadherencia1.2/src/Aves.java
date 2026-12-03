@@ -4,7 +4,6 @@ public  abstract class Aves extends Mascotas{
 
     private String pico;
     private boolean vuela;
-    protected Mascotas mascota;
 
     public String getPico() {
         return this.pico;
@@ -19,8 +18,9 @@ public  abstract class Aves extends Mascotas{
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder();
-        sb.append("pico='").append(pico).append('\n');
-        sb.append(", vuela=").append(vuela);
+        sb.append(super.muestra());
+        sb.append("pico: ").append(pico).append("\n");
+        sb.append("vuela: ").append(vuela);
         return sb.toString();
     }
 

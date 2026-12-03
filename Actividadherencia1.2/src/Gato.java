@@ -23,7 +23,12 @@ public class Gato extends Mascotas{
 
     @Override
     public String muestra() {
-        return super.toString() + this.toString();
+            StringBuilder sa = new StringBuilder();
+            sa.append(super.muestra());
+            sa.append("Raza: ").append(this.color).append("\n");
+            String s = this.peloLargo ? "SI" : "NO";
+            sa.append("Pelo largo: ").append(this.peloLargo).append("\n");
+            return  sa.toString();
     }
 
     @Override
@@ -38,7 +43,7 @@ public class Gato extends Mascotas{
 
     @Override
     public String habla() {
-        return super.toString() + this.toString();
+        return "miau miau";
     }
 
     public Mascotas getanimales() {

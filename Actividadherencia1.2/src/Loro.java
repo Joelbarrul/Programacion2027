@@ -1,30 +1,48 @@
 import java.time.LocalDate;
 
-public abstract class Loro extends Aves{
+public class Loro extends Aves{
 
     private String origen;
     private String habla;
-    private String saluda;
+    private boolean saluda;
     private Mascotas animales;
 
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder();
-        sb.append("origen=").append(origen).append('\n');
-        sb.append(" habla=").append(habla);
+        sb.append(super.toString()).append("\n");
+        sb.append("origen: ").append(origen).append("\n");
+        sb.append("habla: ").append(habla).append("\n");
+        sb.append("saluda: ").append(saluda).append("\n");
         return sb.toString();
     }
 
     public String saluda() {
-        return this.saluda;
+        return this.saluda ? "hola!!!" : "Grrr";
     }
 
+    @Override
     public String muestra() {
-        return super.toString() + this.toString();
+        return this.toString();
+    }
+    @Override
+    public String volar() {
+        return getVuela() ? getNombre() + "está volando " : getNombre() + "no puede volar";
     }
 
-    public String volar() {
-        return super.toString()+ this.toString();
+    @Override
+    public String cumpleaños() {
+        return "cumpleaños de " + getNombre() + ": " + getFechaNacimiento();
+    }
+
+    @Override
+    public String morir() {
+        return getNombre() + "ha muerto";
+    }
+
+    @Override
+    public String habla() {
+        return saluda();
     }
 
     public String getOrigen() {
@@ -40,7 +58,7 @@ public abstract class Loro extends Aves{
     }
 
     public Loro(String nombre, int edad, LocalDate fechaNacimiento, String estado, String pico,
-                boolean vuela, String origen, String habla, String saluda) {
+                boolean vuela, String origen, String habla, boolean saluda) {
         super(nombre, edad, fechaNacimiento, estado, pico, vuela);
         this.habla = habla;
         this.origen = origen;
