@@ -50,8 +50,8 @@ public abstract class Mascotas {
 
     public Mascotas(String nombre, int edad, LocalDate fechaNacimiento, String estado) {
         this.nombre = nombre;
-        this.edad = LocalDate.now().getYear() -  fechaNacimiento.getYear();
-        this.fechaNacimiento = LocalDate.now();
+        this.edad = edad;
+        this.fechaNacimiento = fechaNacimiento;
         this.estado = estado;
 
 
