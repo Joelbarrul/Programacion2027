@@ -45,7 +45,7 @@ public class inventarioMain {
                     vaciarInventario();
                     break;
                 case 0:
-                    System.out.println("Opcion incorrecta.");
+                    System.out.println("Saliendo....");
                     break;
                 default:
                     System.out.println("Opcion incorrecta");
