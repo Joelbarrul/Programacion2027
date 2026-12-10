@@ -100,13 +100,13 @@ public class pruebaMenu {
             private void productoMasCaro() { // Para buscar el producto mas caro, alto, ancho, mejor nota etc.
         int posMax = 0;
 
-            for (int i = 1; i < precios.length; i++) {
+            for (int i = 0; i < precios.length; i++) {
                 if (precios[i] > precios[posMax]) {
                     posMax = i;
                 }
             }
 
-            System.out.println("El mayor es: " + productos[posMax] + "con" + precios[posMax]);
+            System.out.println("El mayor es: " + productos[posMax] + " de " + precios[posMax] + "€");
 
 
 
